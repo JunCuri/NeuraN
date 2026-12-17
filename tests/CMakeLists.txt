@@ -1,0 +1,10 @@
+function(neuralnet_test name source)
+    add_executable(${name} ${source})
+    target_link_libraries(${name} PRIVATE neuralnet_core)
+    add_test(NAME "neuralnet.${name}" COMMAND ${name})
+endfunction()
+
+neuralnet_test(gradient GradientTest.cpp)
+neuralnet_test(approximation ApproximationTest.cpp)
+neuralnet_test(pattern PatternTest.cpp)
+neuralnet_test(misuse MisuseTest.cpp)
